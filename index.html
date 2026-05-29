@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ЯПОНА Market — тёмный прототип</title>
+    <meta
+      name="description"
+      content="Демонстрационный редизайн ЯПОНА Market: тёмный японский food-commerce с меню, акциями, доставкой, самовывозом и корзиной."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Russo+One&family=Spectral:wght@600;700;800&family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ticker" aria-label="Верхняя навигация">
+      <div class="ticker-track">
+        <a href="https://yapona-market.ru/bonus-old" target="_blank" rel="noreferrer">Бонусная программа</a>
+        <a href="https://yapona-market.ru/delivery-old" target="_blank" rel="noreferrer">Доставка и оплата</a>
+        <a href="https://yapona-market.ru/promotions" target="_blank" rel="noreferrer">Акции и мероприятия</a>
+        <a href="https://2gis.ru/moscow/branches/70000001089749621" target="_blank" rel="noreferrer">Мы на 2gis</a>
+        <a href="https://yandex.ru/maps/213/moscow/chain/yapona/48299861273/?ll=37.546556%2C55.743850&sll=37.453226%2C55.811745&sspn=0.631714%2C0.270660&z=11" target="_blank" rel="noreferrer">Мы на Яндекс картах</a>
+        <a href="https://yapona-market.ru/policy" target="_blank" rel="noreferrer">Политика конфиденциальности</a>
+        <button type="button" data-modal-open="app">Скачать приложение</button>
+        <a href="tel:+74991170012">+7 (499) 117-00-12</a>
+        <a href="tel:88005503741">8 800 550-37-41</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="main-row">
+        <a class="brand" href="#top" aria-label="ЯПОНА Market">
+          <span class="brand-lockup" aria-hidden="true"></span>
+        </a>
+        <button class="location-pill" type="button" aria-label="Выбрать адрес" data-modal-open="delivery">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="location-text">
+            <strong>Япона Мичуринский</strong>
+            <small>Мичуринский просп., 21 к6 · ожидание 15 минут</small>
+          </span>
+        </button>
+        <div class="mode-switch" aria-label="Способ получения">
+          <button class="is-active" type="button" data-mode="Доставка" data-modal-open="delivery">Доставка</button>
+          <button type="button" data-mode="Самовывоз" data-modal-open="pickup">Самовывоз</button>
+        </div>
+        <div class="header-tools" aria-label="Инструменты заказа">
+          <label class="search-box header-tool">
+            <span class="tool-icon" aria-hidden="true">⌕</span>
+            <span class="tool-label">Поиск</span>
+            <input type="search" placeholder="Найти ролл, сет или суп" data-search />
+          </label>
+          <button class="icon-action header-tool" type="button" data-modal-open="login">
+            <span class="tool-icon" aria-hidden="true">♡</span>
+            <span class="tool-label">Войти</span>
+          </button>
+          <button class="icon-action points header-tool" type="button" data-modal-open="login">
+            <span class="tool-icon" aria-hidden="true">◎</span>
+            <span class="tool-label">0 баллов</span>
+          </button>
+          <button class="cart-button header-tool" type="button" data-cart-open>
+            <span class="tool-icon" aria-hidden="true">◴</span>
+            <span class="tool-label">Корзина</span>
+            <strong data-cart-count>0</strong>
+          </button>
+        </div>
+      </div>
+
+    </header>
+
+    <main id="top">
+      <section class="promo-slider section-reveal" id="promos" aria-label="Акции и мероприятия">
+        <div class="slider-shell">
+          <button class="slider-arrow" type="button" data-slide-direction="-1" aria-label="Предыдущая акция">‹</button>
+          <div class="slide is-active" data-slide>
+            <div class="slide-copy">
+              <span>Понедельник</span>
+              <h1>Подарок к заказу</h1>
+              <p>Акция дня сразу на первом экране: гость видит выгоду и переходит в заказ без лишней прокрутки.</p>
+              <a class="button button-primary" href="#menu">Перейти в меню</a>
+            </div>
+            <figure class="slide-media">
+              <img src="https://storage.s2.sellkit.ru/getImageCDN.php?compressionQuality=90&crop=0&background=1&format=webp&domain=yapona-panel.s2.sellkit.ru&time=8&url=%2Fcontent%2Fyapona_%2Fplates%2F9d5f78e19a0577781074fc1d9e69939a.JPEG&folder=yapona" alt="Роллы ЯПОНА Market" />
+            </figure>
+          </div>
+          <div class="slide" data-slide>
+            <div class="slide-copy">
+              <span>Вторник</span>
+              <h1>Скидки на сеты</h1>
+              <p>Большие наборы для дома, офиса и компании — отдельный вход в самые маржинальные позиции.</p>
+              <a class="button button-primary" href="#cat-сеты">Смотреть сеты</a>
+            </div>
+            <figure class="slide-media">
+              <img src="https://storage.s2.sellkit.ru/getImageCDN.php?compressionQuality=90&crop=0&background=1&format=webp&domain=yapona-panel.s2.sellkit.ru&time=8&url=%2Fcontent%2Fyapona_%2Fplates%2F71acef9518b46c3134a1bed822a25ec8.JPEG&folder=yapona" alt="Сет роллов" />
+            </figure>
+          </div>
+          <div class="slide" data-slide>
+            <div class="slide-copy">
+              <span>Среда · четверг</span>
+              <h1>Выгодные дни</h1>
+              <p>Промо по дням недели собрано в живую карусель, как на исходном сайте, но в более дорогой тёмной подаче.</p>
+              <a class="button button-primary" href="#menu">Выбрать блюда</a>
+            </div>
+            <figure class="slide-media">
+              <img src="https://storage.s2.sellkit.ru/getImageCDN.php?compressionQuality=90&crop=0&background=1&format=webp&domain=yapona-panel.s2.sellkit.ru&time=8&url=%2Fcontent%2Fyapona_%2Fplates%2Fcf67f741a219e8e96f97afda3b921154.JPEG&folder=yapona" alt="Акционные роллы" />
+            </figure>
+          </div>
+          <div class="slide" data-slide>
+            <div class="slide-copy">
+              <span>Самовывоз</span>
+              <h1>Подарок при самовывозе</h1>
+              <p>Сценарий самовывоза виден сразу: выбрать точку можно в шапке или из промо.</p>
+              <button class="button button-primary" type="button" data-modal-open="pickup">Выбрать точку</button>
+            </div>
+            <figure class="slide-media">
+              <img src="https://storage.s2.sellkit.ru/getImageCDN.php?compressionQuality=90&crop=0&background=1&format=webp&domain=yapona-panel.s2.sellkit.ru&time=8&url=%2Fcontent%2Fyapona_%2Fplates%2F5eb0c99796d1f6e7ea75c1ac2cd1244f.JPEG&folder=yapona" alt="Горячий ролл" />
+            </figure>
+          </div>
+          <div class="slide" data-slide>
+            <div class="slide-copy">
+              <span>Поздний ужин</span>
+              <h1>−25% после 21:00</h1>
+              <p>Вечерняя акция работает как быстрый повод открыть каталог и собрать заказ.</p>
+              <a class="button button-primary" href="#menu">Заказать поздний ужин</a>
+            </div>
+            <figure class="slide-media">
+              <img src="https://storage.s2.sellkit.ru/getImageCDN.php?compressionQuality=90&crop=0&background=1&format=webp&domain=yapona-panel.s2.sellkit.ru&time=8&url=%2Fcontent%2Fyapona_%2Fplates%2F752a3c47b532cb08cc27e6cf1d93908a.JPEG&folder=yapona" alt="Ролл Калифорния" />
+            </figure>
+          </div>
+          <button class="slider-arrow" type="button" data-slide-direction="1" aria-label="Следующая акция">›</button>
+        </div>
+        <div class="slider-dots" aria-label="Переключатель акций">
+          <button class="is-active" type="button" data-slide-dot="0"></button>
+          <button type="button" data-slide-dot="1"></button>
+          <button type="button" data-slide-dot="2"></button>
+          <button type="button" data-slide-dot="3"></button>
+          <button type="button" data-slide-dot="4"></button>
+        </div>
+        <div class="place-chip">
+          <span aria-hidden="true">●</span>
+          <strong>Япона Мичуринский</strong>
+          <small>ожидание 15 минут</small>
+        </div>
+      </section>
+
+      <section class="menu section-reveal" id="menu">
+        <div class="section-heading menu-heading">
+          <div>
+            <p class="kicker">Меню</p>
+            <h2>Каталог</h2>
+          </div>
+          <div class="category-tabs" role="tablist" aria-label="Категории меню">
+            <button class="is-active" type="button" data-category="Съешь Владивосток">Съешь Владивосток</button>
+            <button type="button" data-category="Роллы">Роллы</button>
+            <button type="button" data-category="Темпура и запечённые роллы">Темпура</button>
+            <button type="button" data-category="Гунканы и суши">Суши</button>
+            <button type="button" data-category="Сеты">Сеты</button>
+            <button type="button" data-category="Салаты">Салаты</button>
+            <button type="button" data-category="Поке">Поке</button>
+            <button type="button" data-category="Супы">Супы</button>
+            <button type="button" data-category="Горячее">Горячее</button>
+            <button type="button" data-category="Напитки">Напитки</button>
+            <button type="button" data-category="Новинки">Новинки</button>
+          </div>
+        </div>
+        <div class="product-grid" data-products></div>
+      </section>
+
+      <section class="delivery-board section-reveal" id="delivery" aria-label="Доставка и самовывоз">
+        <div class="delivery-map" aria-hidden="true">
+          <span class="map-road map-road-a"></span>
+          <span class="map-road map-road-b"></span>
+          <span class="map-pin"></span>
+        </div>
+        <div class="delivery-board-content">
+          <p class="kicker">Адрес заказа</p>
+          <h2>Япона Мичуринский</h2>
+          <p>Мичуринский просп., 21 к6 · ожидание 15 минут</p>
+          <div class="delivery-board-actions">
+            <button class="button button-primary" type="button" data-modal-open="delivery">Указать адрес доставки</button>
+            <button class="button button-secondary" type="button" data-modal-open="pickup">Выбрать самовывоз</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="cart-panel" aria-label="Корзина" data-cart-panel>
+      <div class="cart-head">
+        <div>
+          <span>Ваш заказ</span>
+          <strong>Корзина</strong>
+        </div>
+        <button type="button" data-cart-close aria-label="Закрыть корзину">×</button>
+      </div>
+      <div class="cart-items" data-cart-items>
+        <p class="cart-empty">Добавьте блюда из меню — здесь появится состав заказа.</p>
+      </div>
+      <div class="cart-progress" data-cart-progress>
+        До минимальной суммы заказа осталось <strong>1 500 ₽</strong>
+      </div>
+      <div class="cart-options">
+        <label class="cart-option"><span>Когда приготовить</span><select><option>Побыстрее</option><option>Предзаказ</option></select></label>
+        <label class="cart-option"><span>Промокод</span><input type="text" placeholder="Введите промокод" /></label>
+        <label class="cart-option"><span>Количество персон</span><select><option>1 персона</option><option>2 персоны</option><option>3 персоны</option><option>4 персоны</option></select></label>
+        <label class="cart-option"><span>Способ оплаты</span><select><option>Картой онлайн</option><option>Картой курьеру</option><option>Наличными</option></select></label>
+      </div>
+      <div class="cart-foot">
+        <div>
+          <span>Итого</span>
+          <strong data-cart-total>0 ₽</strong>
+        </div>
+        <button class="button button-primary" type="button">Оформить заказ</button>
+      </div>
+    </aside>
+    <div class="cart-backdrop" data-cart-close></div>
+
+    <footer id="footer">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#top" aria-label="ЯПОНА Market">
+            <span class="brand-lockup" aria-hidden="true"></span>
+          </a>
+          <p>Японская кухня, роллы, сеты, горячие блюда и доставка по адресам сети.</p>
+        </div>
+        <div>
+          <h3>Навигация</h3>
+          <a href="#menu">Меню</a>
+          <a href="https://yapona-market.ru/promotions" target="_blank" rel="noreferrer">Акции и мероприятия</a>
+          <a href="https://yapona-market.ru/delivery-old" target="_blank" rel="noreferrer">Доставка и оплата</a>
+          <a href="https://yapona-market.ru/bonus-old" target="_blank" rel="noreferrer">Бонусная программа</a>
+          <button type="button" data-modal-open="app">Скачать приложение</button>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <a href="tel:+74991170012">+7 (499) 117-00-12</a>
+          <a href="tel:88005503741">8 800 550-37-41</a>
+          <p>Почта: уточнить у владельца</p>
+          <a href="https://2gis.ru/moscow/branches/70000001089749621" target="_blank" rel="noreferrer">Мы на 2gis</a>
+          <a href="https://yandex.ru/maps/213/moscow/chain/yapona/48299861273/?ll=37.546556%2C55.743850&sll=37.453226%2C55.811745&sspn=0.631714%2C0.270660&z=11" target="_blank" rel="noreferrer">Мы на Яндекс картах</a>
+        </div>
+        <div>
+          <h3>Филиалы</h3>
+          <p>Мичуринский просп., 21 к6</p>
+          <p>Волгоградский просп., 73 ст1</p>
+          <p>ул. Лётчика Осканова, 6</p>
+          <p>Шелепихинская наб., 42 к3</p>
+          <p>Ежедневно 11:00–23:00</p>
+        </div>
+        <div class="footer-app">
+          <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fyapona-market.ru%2F" alt="QR-код ЯПОНА Market" />
+          <strong>Скачать приложение</strong>
+          <span>QR для быстрого заказа</span>
+        </div>
+      </div>
+      <div class="legal" id="privacy">
+        <span>ИП Захаров Андрей Анатольевич</span>
+        <span>ИНН: уточнить по документам</span>
+        <span>ОГРН/ОГРНИП: уточнить</span>
+        <a href="https://yapona-market.ru/policy" target="_blank" rel="noreferrer">Политика конфиденциальности</a>
+        <a href="https://yapona-market.ru/" target="_blank" rel="noreferrer">Текущий сайт</a>
+      </div>
+    </footer>
+
+    <div class="modal-layer" data-modal-layer>
+      <section class="modal-card" data-modal="delivery" aria-label="Указать адрес доставки">
+        <button class="modal-close" type="button" data-modal-close>×</button>
+        <p class="kicker">Доставка</p>
+        <h2>Укажите адрес</h2>
+        <div class="modal-map" aria-hidden="true">
+          <span class="map-road map-road-a"></span>
+          <span class="map-road map-road-b"></span>
+          <span class="map-pin"></span>
+        </div>
+        <label class="field"><span>Улица, дом, корпус</span><input type="text" value="Мичуринский просп., 21 к6" /></label>
+        <label class="field"><span>Подъезд</span><input type="text" placeholder="Например, 2" /></label>
+        <label class="field"><span>Этаж</span><input type="text" placeholder="Например, 7" /></label>
+        <label class="field"><span>Квартира / офис</span><input type="text" placeholder="Можно заполнить позже" /></label>
+        <label class="field"><span>Комментарий курьеру</span><input type="text" placeholder="Домофон, ориентир, пожелания" /></label>
+        <button class="button button-primary" type="button" data-modal-close>Сохранить адрес</button>
+      </section>
+
+      <section class="modal-card" data-modal="pickup" aria-label="Выбрать точку самовывоза">
+        <button class="modal-close" type="button" data-modal-close>×</button>
+        <p class="kicker">Самовывоз</p>
+        <h2>Выберите точку</h2>
+        <div class="pickup-list">
+          <button type="button" data-modal-close><strong>Мичуринский просп., 21 к6</strong><span>15 минут · рядом с вами</span></button>
+          <button type="button" data-modal-close><strong>Волгоградский просп., 73 ст1</strong><span>20 минут · открыть на карте</span></button>
+          <button type="button" data-modal-close><strong>Шелепихинская наб., 42 к3</strong><span>25 минут · открыть на карте</span></button>
+        </div>
+      </section>
+
+      <section class="modal-card" data-modal="login" aria-label="Войти в личный кабинет">
+        <button class="modal-close" type="button" data-modal-close>×</button>
+        <p class="kicker">Личный кабинет</p>
+        <h2>Войти</h2>
+        <label class="field"><span>Телефон</span><input type="tel" placeholder="+7" /></label>
+        <button class="button button-primary" type="button">Получить код</button>
+        <p>После входа появятся баллы, история заказов и избранные блюда.</p>
+      </section>
+
+      <section class="modal-card" data-modal="app" aria-label="Скачать приложение">
+        <button class="modal-close" type="button" data-modal-close>×</button>
+        <p class="kicker">Приложение</p>
+        <h2>Скачайте приложение</h2>
+        <div class="app-card app-card-large">
+          <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fyapona-market.ru%2F" alt="QR-код ЯПОНА Market" />
+          <div>
+            <strong>ЯПОНА Market</strong>
+            <span>QR-код, App Store и Google Play можно заменить реальными ссылками.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-modal" data-modal="product" aria-label="Карточка товара">
+        <button class="modal-close product-modal-close" type="button" data-modal-close>×</button>
+        <div class="product-modal-image">
+          <img src="" alt="" data-product-modal-image />
+        </div>
+        <div class="product-modal-info">
+          <div class="product-modal-card">
+            <button class="share-button" type="button" aria-label="Поделиться">↗</button>
+            <h2 data-product-modal-name></h2>
+            <strong class="modal-weight" data-product-modal-weight></strong>
+            <p data-product-modal-description></p>
+          </div>
+          <div class="nutrition-card" aria-label="КБЖУ">
+            <div><strong data-nutrition-calories></strong><span>ККал</span></div>
+            <div><strong data-nutrition-protein></strong><span>Белки</span></div>
+            <div><strong data-nutrition-carbs></strong><span>Углеводы</span></div>
+            <div><strong data-nutrition-fat></strong><span>Жиры</span></div>
+            <small>На 100 грамм *</small>
+          </div>
+          <div class="product-modal-action">
+            <button class="button button-primary" type="button" data-product-modal-add>+ Добавить</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
