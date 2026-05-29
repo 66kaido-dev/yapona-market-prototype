@@ -1,4 +1,4 @@
-const products = [
+const fallbackProducts = [
   {
     "name": "Золотой Гребешок (8 шт.)",
     "category": "Съешь Владивосток",
@@ -685,16 +685,27 @@ const cartItems = document.querySelector("[data-cart-items]");
 const cartCount = document.querySelector("[data-cart-count]");
 const cartTotal = document.querySelector("[data-cart-total]");
 const cartProgress = document.querySelector("[data-cart-progress]");
-const tabs = document.querySelectorAll("[data-category]");
+const categoryTabs = document.querySelector("[data-category-tabs]");
+const cityButtons = document.querySelectorAll("[data-city]");
+const cityPhone = document.querySelector("[data-city-phone]");
+const secondaryPhone = document.querySelector("[data-secondary-phone]");
+const locationTitle = document.querySelector("[data-location-title]");
+const locationSubtitle = document.querySelector("[data-location-subtitle]");
+const placeTitle = document.querySelector("[data-place-title]");
+const placeTime = document.querySelector("[data-place-time]");
+const deliveryTitle = document.querySelector("[data-delivery-title]");
+const deliverySubtitle = document.querySelector("[data-delivery-subtitle]");
 const searchInput = document.querySelector("[data-search]");
-const slides = document.querySelectorAll("[data-slide]");
-const dots = document.querySelectorAll("[data-slide-dot]");
+const sliderShell = document.querySelector(".slider-shell");
+const sliderDots = document.querySelector(".slider-dots");
+let slides = document.querySelectorAll("[data-slide]");
+let dots = document.querySelectorAll("[data-slide-dot]");
 const cart = new Map();
 let activeSlide = 0;
 let slideTimer;
 let activeProductId = null;
 
-const categoryOrder = [
+const fallbackCategoryOrder = [
   "Съешь Владивосток",
   "Роллы",
   "Темпура и запечённые роллы",
@@ -705,15 +716,113 @@ const categoryOrder = [
   "Супы",
   "Горячее",
   "Напитки",
-  "Новинки",
+  "Доп. товары",
+  "Промокоды",
 ];
 
 const formatter = new Intl.NumberFormat("ru-RU");
-products.forEach((product, index) => {
-  product.id = String(index);
-});
+const cityCatalogs = window.YAPONA_CITY_CATALOGS || {
+  moscow: {
+    label: "Москва",
+    phone: "+7 (499) 117-00-12",
+    phoneHref: "tel:+74991170012",
+    locationTitle: "Япона Мичуринский",
+    locationSubtitle: "Мичуринский просп., 21 к6 · ожидание 15 минут",
+    categories: fallbackCategoryOrder,
+    products: fallbackProducts,
+    promos: [],
+  },
+};
+let activeCity = "moscow";
+let products = [];
+let categoryOrder = [];
+
+function shortCategoryName(category) {
+  const labels = {
+    "Темпура и запечённые роллы": "Темпура",
+    "Гунканы и суши": "Суши",
+    "Суши и Гунканы": "Суши",
+    "Доп. товары": "Доп. товары",
+  };
+  return labels[category] || category;
+}
+
+function normalizeProducts(items, city) {
+  return items.map((product, index) => ({
+    ...product,
+    id: city + "-" + index,
+    price: Number(product.price || 0),
+    description: product.description || "Описание позиции можно уточнить при заказе.",
+  }));
+}
+
+function renderCategoryTabs() {
+  if (!categoryTabs) return;
+  categoryTabs.innerHTML = categoryOrder
+    .map((category, index) => "<button class=\"" + (index === 0 ? "is-active" : "") + "\" type=\"button\" data-category=\"" + category + "\">" + shortCategoryName(category) + "</button>")
+    .join("");
+}
+
+function renderPromos() {
+  const data = cityCatalogs[activeCity] || cityCatalogs.moscow;
+  const promos = (data.promos && data.promos.length ? data.promos : products.slice(0, 5).map((product) => ({
+    eyebrow: "Выгодно",
+    title: product.name,
+    text: product.description,
+    image: product.image,
+    target: product.category,
+  }))).slice(0, 5);
+
+  if (!sliderShell || !sliderDots || !promos.length) return;
+
+  sliderShell.innerHTML =
+    "<button class=\"slider-arrow\" type=\"button\" data-slide-direction=\"-1\" aria-label=\"Предыдущая акция\">‹</button>" +
+    promos.map((promo, index) => "<div class=\"slide " + (index === 0 ? "is-active" : "") + "\" data-slide>" +
+      "<div class=\"slide-copy\"><span>" + promo.eyebrow + "</span><h1>" + promo.title + "</h1><p>" + promo.text + "</p>" +
+      "<a class=\"button button-primary\" href=\"#" + sectionId(promo.target || categoryOrder[0]) + "\">Перейти в меню</a></div>" +
+      "<figure class=\"slide-media\"><img src=\"" + promo.image + "\" alt=\"" + promo.title + "\" /></figure></div>").join("") +
+    "<button class=\"slider-arrow\" type=\"button\" data-slide-direction=\"1\" aria-label=\"Следующая акция\">›</button>";
+
+  sliderDots.innerHTML = promos
+    .map((_, index) => "<button class=\"" + (index === 0 ? "is-active" : "") + "\" type=\"button\" data-slide-dot=\"" + index + "\"></button>")
+    .join("");
+  slides = document.querySelectorAll("[data-slide]");
+  dots = document.querySelectorAll("[data-slide-dot]");
+  showSlide(0);
+}
+
+function updateCityMeta(data) {
+  cityButtons.forEach((button) => button.classList.toggle("is-active", button.dataset.city === activeCity));
+  if (cityPhone) {
+    cityPhone.textContent = data.phone;
+    cityPhone.href = data.phoneHref;
+  }
+  if (secondaryPhone) secondaryPhone.hidden = activeCity !== "moscow";
+  if (locationTitle) locationTitle.textContent = data.locationTitle;
+  if (locationSubtitle) locationSubtitle.textContent = data.locationSubtitle;
+  if (placeTitle) placeTitle.textContent = data.label === "Уссурийск" ? "Япона Уссурийск" : data.locationTitle;
+  if (placeTime) placeTime.textContent = data.label === "Уссурийск" ? "ожидание 40 минут" : "ожидание 15 минут";
+  if (deliveryTitle) deliveryTitle.textContent = data.locationTitle;
+  if (deliverySubtitle) deliverySubtitle.textContent = data.locationSubtitle;
+}
+
+function setCity(city) {
+  activeCity = cityCatalogs[city] ? city : "moscow";
+  const data = cityCatalogs[activeCity];
+  products = normalizeProducts(data.products || fallbackProducts, activeCity);
+  categoryOrder = data.categories || fallbackCategoryOrder;
+  cart.clear();
+  updateCityMeta(data);
+  renderCategoryTabs();
+  renderPromos();
+  renderProducts();
+  updateCart();
+  scheduleAutoSlide();
+}
 
 function productWeight(product) {
+  if (product.weight) return product.weight;
+
   const pieces = product.name.match(/(\d+)\s*шт/i);
   if (pieces) {
     const count = Number(pieces[1]);
@@ -730,6 +839,15 @@ function productWeight(product) {
 }
 
 function productNutrition(product) {
+  if (product.nutrition) {
+    return {
+      calories: product.nutrition.calories || "190.00",
+      protein: product.nutrition.protein || "5.50",
+      carbs: product.nutrition.carbs || "27.80",
+      fat: product.nutrition.fat || "6.50",
+    };
+  }
+
   const base = product.category === "Сеты" ? 218 : product.category === "Супы" ? 96 : product.category === "Салаты" ? 132 : product.category === "Напитки" ? 48 : 190;
   const seed = [...product.name].reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return {
@@ -837,6 +955,20 @@ function closeModal() {
 }
 
 document.addEventListener("click", (event) => {
+  const cityButton = event.target.closest("[data-city]");
+  if (cityButton) {
+    setCity(cityButton.dataset.city);
+    return;
+  }
+
+  const categoryButton = event.target.closest("[data-category]");
+  if (categoryButton) {
+    document.querySelectorAll("[data-category]").forEach((button) => button.classList.remove("is-active"));
+    categoryButton.classList.add("is-active");
+    document.getElementById(sectionId(categoryButton.dataset.category))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
   const modeButton = event.target.closest("[data-mode]");
   if (modeButton) {
     document.querySelectorAll("[data-mode]").forEach((button) => button.classList.remove("is-active"));
@@ -851,6 +983,7 @@ document.addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add]");
   if (addButton) {
     const product = products.find((item) => item.id === addButton.dataset.add);
+    if (!product) return;
     const current = cart.get(product.id) || { ...product, quantity: 0 };
     current.quantity += 1;
     cart.set(product.id, current);
@@ -883,6 +1016,7 @@ document.addEventListener("click", (event) => {
   const productModalAdd = event.target.closest("[data-product-modal-add]");
   if (productModalAdd && activeProductId) {
     const product = products.find((item) => item.id === activeProductId);
+    if (!product) return;
     const current = cart.get(product.id) || { ...product, quantity: 0 };
     current.quantity += 1;
     cart.set(product.id, current);
@@ -892,17 +1026,6 @@ document.addEventListener("click", (event) => {
   }
 });
 
-tabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    tabs.forEach((item) => item.classList.remove("is-active"));
-    tab.classList.add("is-active");
-    document.getElementById(sectionId(tab.dataset.category))?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-});
-
 searchInput?.addEventListener("input", renderProducts);
 
-renderProducts();
-updateCart();
-showSlide(0);
-scheduleAutoSlide();
+setCity("moscow");

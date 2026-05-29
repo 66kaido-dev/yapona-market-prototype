@@ -20,6 +20,10 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="ticker" aria-label="Верхняя навигация">
       <div class="ticker-track">
+        <div class="city-switch" aria-label="Город">
+          <button class="is-active" type="button" data-city="moscow">Москва</button>
+          <button type="button" data-city="ussuriisk">Уссурийск</button>
+        </div>
         <a href="https://yapona-market.ru/bonus-old" target="_blank" rel="noreferrer">Бонусная программа</a>
         <a href="https://yapona-market.ru/delivery-old" target="_blank" rel="noreferrer">Доставка и оплата</a>
         <a href="https://yapona-market.ru/promotions" target="_blank" rel="noreferrer">Акции и мероприятия</a>
@@ -27,8 +31,8 @@
         <a href="https://yandex.ru/maps/213/moscow/chain/yapona/48299861273/?ll=37.546556%2C55.743850&sll=37.453226%2C55.811745&sspn=0.631714%2C0.270660&z=11" target="_blank" rel="noreferrer">Мы на Яндекс картах</a>
         <a href="https://yapona-market.ru/policy" target="_blank" rel="noreferrer">Политика конфиденциальности</a>
         <button type="button" data-modal-open="app">Скачать приложение</button>
-        <a href="tel:+74991170012">+7 (499) 117-00-12</a>
-        <a href="tel:88005503741">8 800 550-37-41</a>
+        <a href="tel:+74991170012" data-city-phone>+7 (499) 117-00-12</a>
+        <a href="tel:88005503741" data-secondary-phone>8 800 550-37-41</a>
       </div>
     </div>
 
@@ -40,8 +44,8 @@
         <button class="location-pill" type="button" aria-label="Выбрать адрес" data-modal-open="delivery">
           <span class="pin-dot" aria-hidden="true"></span>
           <span class="location-text">
-            <strong>Япона Мичуринский</strong>
-            <small>Мичуринский просп., 21 к6 · ожидание 15 минут</small>
+            <strong data-location-title>Япона Мичуринский</strong>
+            <small data-location-subtitle>Мичуринский просп., 21 к6 · ожидание 15 минут</small>
           </span>
         </button>
         <div class="mode-switch" aria-label="Способ получения">
@@ -142,8 +146,8 @@
         </div>
         <div class="place-chip">
           <span aria-hidden="true">●</span>
-          <strong>Япона Мичуринский</strong>
-          <small>ожидание 15 минут</small>
+          <strong data-place-title>Япона Мичуринский</strong>
+          <small data-place-time>ожидание 15 минут</small>
         </div>
       </section>
 
@@ -153,19 +157,7 @@
             <p class="kicker">Меню</p>
             <h2>Каталог</h2>
           </div>
-          <div class="category-tabs" role="tablist" aria-label="Категории меню">
-            <button class="is-active" type="button" data-category="Съешь Владивосток">Съешь Владивосток</button>
-            <button type="button" data-category="Роллы">Роллы</button>
-            <button type="button" data-category="Темпура и запечённые роллы">Темпура</button>
-            <button type="button" data-category="Гунканы и суши">Суши</button>
-            <button type="button" data-category="Сеты">Сеты</button>
-            <button type="button" data-category="Салаты">Салаты</button>
-            <button type="button" data-category="Поке">Поке</button>
-            <button type="button" data-category="Супы">Супы</button>
-            <button type="button" data-category="Горячее">Горячее</button>
-            <button type="button" data-category="Напитки">Напитки</button>
-            <button type="button" data-category="Новинки">Новинки</button>
-          </div>
+          <div class="category-tabs" role="tablist" aria-label="Категории меню" data-category-tabs></div>
         </div>
         <div class="product-grid" data-products></div>
       </section>
@@ -178,8 +170,8 @@
         </div>
         <div class="delivery-board-content">
           <p class="kicker">Адрес заказа</p>
-          <h2>Япона Мичуринский</h2>
-          <p>Мичуринский просп., 21 к6 · ожидание 15 минут</p>
+          <h2 data-delivery-title>Япона Мичуринский</h2>
+          <p data-delivery-subtitle>Мичуринский просп., 21 к6 · ожидание 15 минут</p>
           <div class="delivery-board-actions">
             <button class="button button-primary" type="button" data-modal-open="delivery">Указать адрес доставки</button>
             <button class="button button-secondary" type="button" data-modal-open="pickup">Выбрать самовывоз</button>
@@ -242,14 +234,6 @@
           <p>Почта: уточнить у владельца</p>
           <a href="https://2gis.ru/moscow/branches/70000001089749621" target="_blank" rel="noreferrer">Мы на 2gis</a>
           <a href="https://yandex.ru/maps/213/moscow/chain/yapona/48299861273/?ll=37.546556%2C55.743850&sll=37.453226%2C55.811745&sspn=0.631714%2C0.270660&z=11" target="_blank" rel="noreferrer">Мы на Яндекс картах</a>
-        </div>
-        <div>
-          <h3>Филиалы</h3>
-          <p>Мичуринский просп., 21 к6</p>
-          <p>Волгоградский просп., 73 ст1</p>
-          <p>ул. Лётчика Осканова, 6</p>
-          <p>Шелепихинская наб., 42 к3</p>
-          <p>Ежедневно 11:00–23:00</p>
         </div>
         <div class="footer-app">
           <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fyapona-market.ru%2F" alt="QR-код ЯПОНА Market" />
@@ -343,6 +327,7 @@
       </section>
     </div>
 
+    <script src="catalog-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

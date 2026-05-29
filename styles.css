@@ -117,6 +117,29 @@ img {
   color: var(--text);
 }
 
+.city-switch {
+  min-width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(244, 233, 211, 0.12);
+  border-radius: 999px;
+  background: rgba(244, 233, 211, 0.045);
+}
+
+.city-switch button {
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.city-switch button.is-active {
+  color: var(--ink);
+  background: var(--gold);
+}
+
 .site-header {
   position: sticky;
   top: 34px;
@@ -1701,7 +1724,7 @@ body.modal-open .modal-layer {
   }
 
   .footer-grid {
-    grid-template-columns: 1.05fr 0.78fr 0.9fr 0.95fr auto;
+    grid-template-columns: 1.15fr 0.85fr 1fr auto;
     align-items: start;
   }
 }
